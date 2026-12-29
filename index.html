@@ -442,6 +442,20 @@
       padding: 0;
       overflow: hidden;
       background: #120726;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100dvh;
+    }
+
+    #game-screen:fullscreen,
+    #game-screen:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      background: #120726;
     }
 
     .game-hud {
@@ -1147,6 +1161,39 @@
       document.getElementById(id).classList.add("active");
     }
 
+    async function enterFullScreenMode() {
+      const target = document.getElementById("game-screen") || document.documentElement;
+      try {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (target.requestFullscreen) {
+            await target.requestFullscreen();
+          } else if (target.webkitRequestFullscreen) {
+            await target.webkitRequestFullscreen();
+          }
+        }
+      } catch {}
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === "function") {
+          await screen.orientation.lock("landscape");
+        }
+      } catch {}
+    }
+
+    function exitFullScreenMode() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch {}
+      try {
+        if (screen.orientation && typeof screen.orientation.unlock === "function") {
+          screen.orientation.unlock();
+        }
+      } catch {}
+    }
+
     // Web Audio API Synthesizer
     function getAudioContext() {
       if (!soundEnabled) return null;
@@ -1323,6 +1370,7 @@
     async function startCountdown(deck) {
       clearAllTimers();
       await requestTiltPermissionIfNeeded();
+      await enterFullScreenMode();
       getAudioContext();
 
       activeDeck = deck;
@@ -1463,6 +1511,7 @@
       isPlaying = false;
       isCountingDown = false;
       clearAllTimers();
+      exitFullScreenMode();
 
       document.getElementById("summary-title").textContent = timedOut ? "Time's Up!" : "Round Ended!";
       document.getElementById("summary-subtitle").textContent =
@@ -1536,9 +1585,9 @@
       const tilt = isLandscape ? event.gamma : event.beta;
       if (tilt === null || tilt === undefined) return;
 
-      if (tilt > 62) {
+      if (tilt >= 90) {
         handleCorrect();
-      } else if (tilt < -62) {
+      } else if (tilt <= -90) {
         handlePass();
       }
     });
@@ -1666,6 +1715,7 @@
       clearAllTimers();
       isPlaying = false;
       isCountingDown = false;
+      exitFullScreenMode();
       renderTeams();
       showScreen("home-screen");
     });
