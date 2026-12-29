@@ -1445,7 +1445,7 @@
       tiltCooldown = true;
       setTimeout(() => {
         tiltCooldown = false;
-      }, 850);
+      }, 1300);
     }
 
     function clearAllTimers() {
@@ -1536,9 +1536,9 @@
       const tilt = isLandscape ? event.gamma : event.beta;
       if (tilt === null || tilt === undefined) return;
 
-      if (tilt > 45) {
+      if (tilt > 62) {
         handleCorrect();
-      } else if (tilt < -45) {
+      } else if (tilt < -62) {
         handlePass();
       }
     });
