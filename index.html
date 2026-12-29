@@ -428,7 +428,7 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 1rem;
-      max-width: 440px;
+      max-width: 460px;
     }
 
     @keyframes popIn {
@@ -829,7 +829,7 @@
     <div id="countdown-deck-label" class="countdown-deck-label">Deck</div>
     <div id="countdown-num" class="countdown-num">3</div>
     <div id="countdown-sub" class="countdown-sub">
-      Hold phone to forehead! Tilt DOWN (or tap right) for <strong>Correct</strong>, tilt UP (or tap left) to <strong>Pass</strong>.
+      Hold in <strong>40°–65°</strong> dead zone—tilt <strong>DOWN (&ge;70°)</strong> for <strong>Correct</strong> or <strong>UP (&le;35°)</strong> to <strong>Pass</strong> (or tap left/right).
     </div>
   </section>
 
@@ -840,7 +840,7 @@
         <span id="hud-deck" class="hud-pill">Deck</span>
         <span id="hud-timer" class="hud-pill">⏱ 60s</span>
         <span id="hud-score" class="hud-pill">⭐ 0</span>
-        <span id="hud-tilt" class="hud-pill">📐 0°</span>
+        <span id="hud-tilt" class="hud-pill">📐 0° · HOLD 40–65°</span>
       </div>
       <button id="end-round-btn" type="button">End Round</button>
     </header>
@@ -849,8 +849,8 @@
     </div>
     <div class="game-stage">
       <div class="tap-zones">
-        <div id="pass-zone" class="tap-zone pass-zone">← Pass</div>
-        <div id="correct-zone" class="tap-zone correct-zone">Correct →</div>
+        <div id="pass-zone" class="tap-zone pass-zone">← Pass (Up &le;35°)</div>
+        <div id="correct-zone" class="tap-zone correct-zone">Correct (Down &ge;70°) →</div>
       </div>
       <div class="word-box">
         <div id="current-word" class="word-display">GET READY</div>
@@ -1101,6 +1101,13 @@
       sound: "forehead_frenzy_sound_v1"
     };
 
+    // Dead/hold band is 40..65 deg (nothing fires inside this band).
+    // Once armed in 40..65 deg: tilting DOWN (>= 70 deg) triggers Correct; tilting UP (<= 35 deg) triggers Pass.
+    const HOLD_MIN_DEG = 40;
+    const HOLD_MAX_DEG = 65;
+    const DOWN_CORRECT_DEG = 70;
+    const UP_PASS_DEG = 35;
+
     let customDecks = loadJSON(STORAGE_KEYS.customDecks, []);
     let teams = loadJSON(STORAGE_KEYS.teams, [
       { id: "t1", name: "Team 1", score: 0 },
@@ -1125,6 +1132,7 @@
     let timerInterval = null;
     let countdownInterval = null;
     let roundHistory = [];
+    let tiltArmed = false;
     let tiltCooldown = false;
     let audioCtx = null;
 
@@ -1328,6 +1336,7 @@
       activeDeck = deck;
       isCountingDown = true;
       isPlaying = false;
+      tiltArmed = false;
 
       document.getElementById("countdown-deck-label").textContent = `${deck.emoji || ""} ${deck.title}`;
       let count = 3;
@@ -1374,6 +1383,7 @@
     function beginRound() {
       clearAllTimers();
       isPlaying = true;
+      tiltArmed = false;
       tiltCooldown = false;
       score = 0;
       passCount = 0;
@@ -1384,7 +1394,7 @@
       document.getElementById("hud-deck").textContent = `${activeDeck.emoji || ""} ${activeDeck.title}`;
       document.getElementById("hud-score").textContent = `⭐ 0`;
       document.getElementById("hud-timer").textContent = `⏱ ${timeLeft}s`;
-      document.getElementById("hud-tilt").textContent = `📐 0°`;
+      document.getElementById("hud-tilt").textContent = `📐 0° · HOLD 40–65°`;
       document.getElementById("timer-fill").style.width = "100%";
 
       showScreen("game-screen");
@@ -1453,10 +1463,11 @@
     }
 
     function triggerTiltCooldown() {
+      tiltArmed = false;
       tiltCooldown = true;
       setTimeout(() => {
         tiltCooldown = false;
-      }, 1300);
+      }, 800);
     }
 
     function clearAllTimers() {
@@ -1473,6 +1484,7 @@
     function endRound(timedOut = false) {
       isPlaying = false;
       isCountingDown = false;
+      tiltArmed = false;
       clearAllTimers();
 
       document.getElementById("summary-title").textContent = timedOut ? "Time's Up!" : "Round Ended!";
@@ -1547,17 +1559,27 @@
       const rawTilt = isLandscape ? event.gamma : event.beta;
       if (rawTilt === null || rawTilt === undefined) return;
 
+      const absDeg = Math.abs(rawTilt);
       const rounded = Math.round(rawTilt);
-      const tiltHud = document.getElementById("hud-tilt");
-      if (tiltHud) {
-        tiltHud.textContent = `📐 ${rounded}°`;
+      const inHoldBand = absDeg >= HOLD_MIN_DEG && absDeg <= HOLD_MAX_DEG;
+
+      // Arm once inside the 40°–65° dead/hold band; nothing fires while inside 40°–65°.
+      if (inHoldBand && !tiltCooldown) {
+        tiltArmed = true;
       }
 
-      if (tiltCooldown) return;
+      const tiltHud = document.getElementById("hud-tilt");
+      if (tiltHud) {
+        const stateLabel = tiltCooldown ? "WAIT" : (tiltArmed ? "ARMED" : "HOLD 40–65°");
+        tiltHud.textContent = `📐 ${rounded}° · ${stateLabel}`;
+      }
 
-      if (rawTilt >= 62) {
+      if (!tiltArmed || tiltCooldown || inHoldBand) return;
+
+      // Tilting DOWN past 70° = Correct; tilting UP past 35° = Pass
+      if (absDeg >= DOWN_CORRECT_DEG) {
         handleCorrect();
-      } else if (rawTilt <= -62) {
+      } else if (absDeg <= UP_PASS_DEG) {
         handlePass();
       }
     });
