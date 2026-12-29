@@ -840,6 +840,7 @@
         <span id="hud-deck" class="hud-pill">Deck</span>
         <span id="hud-timer" class="hud-pill">⏱ 60s</span>
         <span id="hud-score" class="hud-pill">⭐ 0</span>
+        <span id="hud-tilt" class="hud-pill">📐 0°</span>
       </div>
       <button id="end-round-btn" type="button">End Round</button>
     </header>
@@ -1383,6 +1384,7 @@
       document.getElementById("hud-deck").textContent = `${activeDeck.emoji || ""} ${activeDeck.title}`;
       document.getElementById("hud-score").textContent = `⭐ 0`;
       document.getElementById("hud-timer").textContent = `⏱ ${timeLeft}s`;
+      document.getElementById("hud-tilt").textContent = `📐 0°`;
       document.getElementById("timer-fill").style.width = "100%";
 
       showScreen("game-screen");
@@ -1539,15 +1541,23 @@
     });
 
     window.addEventListener("deviceorientation", (event) => {
-      if (!isPlaying || !tiltEnabled || tiltCooldown) return;
+      if (!isPlaying || !tiltEnabled) return;
 
       const isLandscape = window.innerWidth > window.innerHeight;
-      const tilt = isLandscape ? event.gamma : event.beta;
-      if (tilt === null || tilt === undefined) return;
+      const rawTilt = isLandscape ? event.gamma : event.beta;
+      if (rawTilt === null || rawTilt === undefined) return;
 
-      if (tilt >= 90) {
+      const rounded = Math.round(rawTilt);
+      const tiltHud = document.getElementById("hud-tilt");
+      if (tiltHud) {
+        tiltHud.textContent = `📐 ${rounded}°`;
+      }
+
+      if (tiltCooldown) return;
+
+      if (rawTilt >= 62) {
         handleCorrect();
-      } else if (tilt <= -90) {
+      } else if (rawTilt <= -62) {
         handlePass();
       }
     });
