@@ -1101,8 +1101,6 @@
       sound: "forehead_frenzy_sound_v1"
     };
 
-    // Dead/hold band is 40..65 deg (nothing fires inside this band).
-    // Once armed in 40..65 deg: tilting DOWN (>= 70 deg) triggers Correct; tilting UP (<= 35 deg) triggers Pass.
     const HOLD_MIN_DEG = 40;
     const HOLD_MAX_DEG = 65;
     const DOWN_CORRECT_DEG = 70;
@@ -1563,7 +1561,6 @@
       const rounded = Math.round(rawTilt);
       const inHoldBand = absDeg >= HOLD_MIN_DEG && absDeg <= HOLD_MAX_DEG;
 
-      // Arm once inside the 40°–65° dead/hold band; nothing fires while inside 40°–65°.
       if (inHoldBand && !tiltCooldown) {
         tiltArmed = true;
       }
@@ -1576,7 +1573,6 @@
 
       if (!tiltArmed || tiltCooldown || inHoldBand) return;
 
-      // Tilting DOWN past 70° = Correct; tilting UP past 35° = Pass
       if (absDeg >= DOWN_CORRECT_DEG) {
         handleCorrect();
       } else if (absDeg <= UP_PASS_DEG) {
