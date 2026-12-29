@@ -428,7 +428,7 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 1rem;
-      max-width: 460px;
+      max-width: 480px;
     }
 
     @keyframes popIn {
@@ -829,7 +829,7 @@
     <div id="countdown-deck-label" class="countdown-deck-label">Deck</div>
     <div id="countdown-num" class="countdown-num">3</div>
     <div id="countdown-sub" class="countdown-sub">
-      Hold in <strong>40°–65°</strong> dead zone—tilt <strong>DOWN (&ge;70°)</strong> for <strong>Correct</strong> or <strong>UP (&le;35°)</strong> to <strong>Pass</strong> (or tap left/right).
+      Hold in <strong>-95° to -75°</strong> dead zone—tilt to <strong>-75° to -30°</strong> for <strong>Correct</strong> or <strong>0° to 30°</strong> to <strong>Pass</strong> (or tap left/right).
     </div>
   </section>
 
@@ -840,7 +840,7 @@
         <span id="hud-deck" class="hud-pill">Deck</span>
         <span id="hud-timer" class="hud-pill">⏱ 60s</span>
         <span id="hud-score" class="hud-pill">⭐ 0</span>
-        <span id="hud-tilt" class="hud-pill">📐 0° · HOLD 40–65°</span>
+        <span id="hud-tilt" class="hud-pill">📐 0° · HOLD -95°..-75°</span>
       </div>
       <button id="end-round-btn" type="button">End Round</button>
     </header>
@@ -849,8 +849,8 @@
     </div>
     <div class="game-stage">
       <div class="tap-zones">
-        <div id="pass-zone" class="tap-zone pass-zone">← Pass (Up &le;35°)</div>
-        <div id="correct-zone" class="tap-zone correct-zone">Correct (Down &ge;70°) →</div>
+        <div id="pass-zone" class="tap-zone pass-zone">← Pass (0°..30°)</div>
+        <div id="correct-zone" class="tap-zone correct-zone">Correct (-75°..-30°) →</div>
       </div>
       <div class="word-box">
         <div id="current-word" class="word-display">GET READY</div>
@@ -922,7 +922,15 @@
           "Game of Thrones", "Ted Lasso", "John Wick", "Harry Potter", "Toy Story",
           "Finding Nemo", "The Hangover", "Interstellar", "Frozen", "Dune",
           "Modern Family", "Squid Game", "The Boys", "Crazy Rich Asians", "Get Out",
-          "Deadpool", "Guardians of the Galaxy", "Lord of the Rings", "Star Wars", "Jurassic Park"
+          "Deadpool", "Guardians of the Galaxy", "Lord of the Rings", "Star Wars", "Jurassic Park",
+          "Pulp Fiction", "Forrest Gump", "Gladiator", "Titanic", "The Matrix",
+          "Goodfellas", "Fight Club", "Parasite", "Whiplash", "La La Land",
+          "Knives Out", "Top Gun: Maverick", "Everything Everywhere All at Once", "Ratatouille", "Up",
+          "Coco", "Moana", "Monsters, Inc.", "Inside Out", "The Lion King",
+          "Aladdin", "Beauty and the Beast", "Finding Dory", "WALL-E", "Cars",
+          "The Bear", "Severance", "Succession", "The Last of Us", "Wednesday",
+          "Abbott Elementary", "Brooklyn Nine-Nine", "Schitt's Creek", "Community", "Friends",
+          "How I Met Your Mother", "New Girl", "The Witcher", "Cobra Kai", "Yellowstone"
         ]
       },
       {
@@ -937,7 +945,15 @@
           "Dua Lipa", "Post Malone", "Adele", "Foo Fighters", "Katy Perry",
           "Sabrina Carpenter", "Bad Bunny", "Fall Out Boy", "Alicia Keys", "Ed Sheeran",
           "Gwen Stefani", "The Weeknd", "Maroon 5", "Missy Elliott", "Olivia Rodrigo",
-          "Nickelback", "Daft Punk", "Ariana Grande", "My Chemical Romance", "Snoop Dogg"
+          "Nickelback", "Daft Punk", "Ariana Grande", "My Chemical Romance", "Snoop Dogg",
+          "Queen", "Fleetwood Mac", "Nirvana", "Red Hot Chili Peppers", "AC/DC",
+          "Led Zeppelin", "The Beatles", "Michael Jackson", "Prince", "Whitney Houston",
+          "Madonna", "Britney Spears", "Justin Timberlake", "Shakira", "Pitbull",
+          "Imagine Dragons", "Twenty One Pilots", "Panic! at the Disco", "Sum 41", "No Doubt",
+          "Alien Ant Farm", "Sublime", "OutKast", "JAY-Z", "Kanye West",
+          "Doja Cat", "Tyler, the Creator", "Frank Ocean", "SZA", "Hozier",
+          "Noah Kahan", "Chappell Roan", "Charli XCX", "Gorillaz", "Muse",
+          "System of a Down", "Rage Against the Machine", "Avicii", "Calvin Harris", "David Guetta"
         ]
       },
       {
@@ -952,7 +968,14 @@
           "Ice Cream Sundae", "Avocado Toast", "Fried Chicken", "Pancakes", "Quesadilla",
           "Lemonade", "Brownies", "Cheeseburger", "Pretzel Bites", "Smoothie",
           "Garlic Bread", "Tiramisu", "Chicken Wings", "Milkshake", "Croissant",
-          "Hot Dog", "S'mores", "Mango Tango", "Dumplings", "Cupcake"
+          "Hot Dog", "S'mores", "Mango Tango", "Dumplings", "Cupcake",
+          "Philly Cheesesteak", "Buffalo Dip", "Spinach Artichoke Dip", "Onion Rings", "Mozzarella Sticks",
+          "French Fries", "Tater Tots", "Hash Browns", "Eggs Benedict", "Cinnamon Roll",
+          "Glazed Donut", "Apple Pie", "Chocolate Chip Cookies", "Banana Bread", "Key Lime Pie",
+          "Mango Sticky Rice", "Pad Thai", "Pho", "Spring Rolls", "Fried Rice",
+          "General Tso's Chicken", "Butter Chicken", "Tikka Masala", "Samosa", "Naan",
+          "Falafel", "Hummus", "Shawarma", "Caesar Salad", "Clam Chowder",
+          "Tomato Soup", "Gumbo", "Jambalaya", "Ceviche", "Gelato"
         ]
       },
       {
@@ -967,7 +990,15 @@
           "Red Panda", "Wolf", "Sea Otter", "Giraffe", "Platypus",
           "Husky", "Toucan", "Meerkat", "Polar Bear", "Axolotl",
           "Peacock", "Raccoon", "Eagle", "Komodo Dragon", "Alpaca",
-          "Seal", "Wolverine", "Bat", "Lobster", "Lemur"
+          "Seal", "Wolverine", "Bat", "Lobster", "Lemur",
+          "Tiger", "Lion", "Leopard", "Jaguar", "Hippopotamus",
+          "Rhinoceros", "Zebra", "Wildebeest", "Baboon", "Chimpanzee",
+          "Gorilla", "Orangutan", "Mongoose", "Porcupine", "Armadillo",
+          "Anteater", "Opossum", "Beaver", "Moose", "Elk",
+          "Reindeer", "Bison", "Yak", "Ferret", "Chinchilla",
+          "Guinea Pig", "Hamster", "Tarantula", "Scorpion", "Praying Mantis",
+          "Dragonfly", "Hummingbird", "Pelican", "Albatross", "Seahorse",
+          "Stingray", "Hammerhead Shark", "Great White Shark", "Whale Shark", "Beluga Whale"
         ]
       },
       {
@@ -982,7 +1013,14 @@
           "Bowling a Strike", "Riding a Rollercoaster", "Karate Chop", "Yawning Loudly", "Typing Fast",
           "Shoveling Snow", "Skateboarding", "Swimming Butterfly", "Conducting an Orchestra", "Opening a Stubborn Jar",
           "Dancing in Rain", "Catching a Frisbee", "Playing Ping Pong", "Tying Shoelaces", "Jumping Rope",
-          "Serving Tennis", "Vacuuming", "Chopping Veggies", "High Five", "Victory Dance"
+          "Serving Tennis", "Vacuuming", "Chopping Veggies", "High Five", "Victory Dance",
+          "Sneezing Mid-Sentence", "Stepping on a Lego", "Chasing a Runaway Cart", "Parallel Parking", "Folding a Fitted Sheet",
+          "Untangling Headphones", "Walking a Tiny Dog", "Peeling a Hot Potato", "Swatting a Mosquito", "Balancing on One Foot",
+          "Doing Push-Ups", "Stretching in the Morning", "Tiptoeing at Midnight", "Climbing a Ladder", "Rowing a Canoe",
+          "Casting a Fishing Rod", "Reeling in a Big One", "Hammering a Nail", "Sawing Wood", "Painting a Wall",
+          "Blowing Out Candles", "Opening a Present", "Waving at a Crowd", "Checking Your Watch", "Looking for Lost Keys",
+          "Slipping on a Banana Peel", "Catching a Falling Cup", "Doing a Belly Flop", "Playing Air Drums", "Conducting Traffic",
+          "Shaking a Soda Can", "Putting On Sunglasses", "Taking Off Heavy Boots", "Hugging a Friend", "Saluting"
         ]
       },
       {
@@ -997,7 +1035,14 @@
           "Steve Irwin", "Tom Holland", "Shakira", "Conan O'Brien", "Steph Curry",
           "Rickroll", "Distracted Boyfriend", "Woman Yelling at Cat", "This Is Fine Dog", "Ice Bucket Challenge",
           "TikTok Dance", "Red Carpet", "Award Show Speech", "Viral Trend", "Paparazzi",
-          "Meme Lord", "Main Character Energy", "Glow Up", "Plot Twist", "Mic Drop"
+          "Meme Lord", "Main Character Energy", "Glow Up", "Plot Twist", "Mic Drop",
+          "Bill Murray", "Will Smith", "Jennifer Lawrence", "Emma Stone", "Timothée Chalamet",
+          "Ananya / Awkwafina", "Hugh Jackman", "Robert Downey Jr.", "Chris Hemsworth", "Scarlett Johansson",
+          "Morgan Freeman", "David Attenborough", "Bob Ross", "Mr. Rogers", "Weird Al Yankovic",
+          "Shaquille O'Neal", "Simone Biles", "LeBron James", "Tom Brady", "Patrick Mahomes",
+          "Taylor Swift Eras Tour", "Coachella", "Comic-Con", "Super Bowl Halftime", "Oscar Slap",
+          "Harambe", "Doge", "Grumpy Cat", "Salt Bae", "Hot Ones",
+          "Carpool Karaoke", "Tiny Desk Concert", "First We Feast", "Speedrun", "Easter Egg"
         ]
       },
       {
@@ -1012,7 +1057,14 @@
           "Archery", "Karaoke", "Board Games", "Martial Arts", "Running a 5K",
           "Kayaking", "Snowboarding", "Weightlifting", "Pickleball", "Drawing",
           "Gardening", "Fishing", "Ice Skating", "Mini Golf", "Trivia Night",
-          "Cycling", "Fencing", "Gymnastics", "Volleyball", "Geocaching"
+          "Cycling", "Fencing", "Gymnastics", "Volleyball", "Geocaching",
+          "Buzzer Beater", "Hat Trick", "Hole in One", "Alley-Oop", "Bicycle Kick",
+          "Penalty Shootout", "Grand Slam", "Marathon", "Triathlon", "Curling",
+          "Badminton", "Table Tennis", "Boxing", "Wrestling", "Jiu-Jitsu",
+          "Woodworking", "Origami", "Knitting", "Pottery", "Chess",
+          "Speedcubing", "Birdwatching", "Stargazing", "Metal Detecting", "Sourdough Baking",
+          "Home Brewing", "Sim Racing", "Darts", "Cornhole", "Scuba Diving",
+          "Skydiving", "Bungee Jumping", "Parkour", "Cheerleading", "Synchronized Swimming"
         ]
       },
       {
@@ -1027,7 +1079,14 @@
           "Circuit Board", "Gravity", "Aurora Borealis", "Smartphone", "Cloud Storage",
           "Rocket Launch", "Microchip", "Thermometer", "Magnetism", "Mars Rover",
           "Firewall", "Solar Panel", "Light Speed", "Telescope", "Battery Pack",
-          "Algorithm", "Echo", "Prism", "Comet", "Cybersecurity"
+          "Algorithm", "Echo", "Prism", "Comet", "Cybersecurity",
+          "Neutrino", "Photon", "Muon", "Event Horizon", "Dark Matter",
+          "Schrödinger's Cat", "Periodic Table", "Mitochondria", "CRISPR", "Tectonic Plates",
+          "Volcano", "Nebula", "Milky Way", "International Space Station", "James Webb Telescope",
+          "Motherboard", "Solid-State Drive", "Graphics Card", "USB-C", "Open Source",
+          "Linux Terminal", "Git Repository", "API Endpoint", "Encryption", "Two-Factor Auth",
+          "Drone", "Exoskeleton", "Fusion Reactor", "Superconductor", "Pendulum",
+          "Sonar", "Radar", "Fiber Optics", "Touchscreen", "QR Code"
         ]
       },
       {
@@ -1042,7 +1101,14 @@
           "Quidditch", "Golden Snitch", "Butterbeer", "Diagon Alley", "Platform 9¾",
           "Sorting Hat", "Invisibility Cloak", "Elder Wand", "Felix Felicis", "Marauder's Map",
           "Polyjuice Potion", "Wingardium Leviosa", "Azkaban", "Forbidden Forest", "Phoenix",
-          "Mandrake", "Time-Turner", "Gringotts", "Firebolt", "Patronus Charm"
+          "Mandrake", "Time-Turner", "Gringotts", "Firebolt", "Patronus Charm",
+          "Avada Kedavra", "Lumos", "Nox", "Alohomora", "Accio",
+          "Sectumsempra", "Stupefy", "Protego", "Riddikulus", "Obliviate",
+          "Fawkes", "Crookshanks", "Scabbers", "Nagini", "Buckbeak",
+          "Aragog", "Moaning Myrtle", "Sirius Black", "Remus Lupin", "Minerva McGonagall",
+          "Draco Malfoy", "Luna Lovegood", "Neville Longbottom", "Fred and George", "Bellatrix Lestrange",
+          "Hogsmeade", "The Burrow", "Room of Requirement", "Great Hall", "Shrieking Shack",
+          "Three Broomsticks", "Honeydukes", "Ollivanders", "Triwizard Tournament", "Goblet of Fire"
         ]
       },
       {
@@ -1057,7 +1123,14 @@
           "Robin Hood", "The Jungle Book", "101 Dalmatians", "Lady and the Tramp", "Alice in Wonderland",
           "Genie", "Simba", "Timon and Pumbaa", "Beast", "Belle",
           "Ariel", "Tinker Bell", "Cheshire Cat", "Baloo", "Mushu",
-          "Magic Carpet", "Glass Slipper", "Fairy Godmother", "Neverland", "Pride Rock"
+          "Magic Carpet", "Glass Slipper", "Fairy Godmother", "Neverland", "Pride Rock",
+          "Mickey Mouse", "Minnie Mouse", "Donald Duck", "Goofy", "Pluto",
+          "Steamboat Willie", "Fantasia", "Sorcerer Mickey", "The Aristocats", "Oliver & Company",
+          "The Rescuers", "The Sword in the Stone", "Winnie the Pooh", "Tigger", "Eeyore",
+          "Piglet", "Mulan's Cricket", "Cri-Kee", "Pegasus", "Phil",
+          "Megara", "Flounder", "Sebastian", "Lumiere", "Cogsworth",
+          "Mrs. Potts", "Chip", "Gaston's Antlers", "Seven Dwarfs", "Dopey",
+          "Grumpy", "Maleficent's Dragon", "Agrabah", "Cave of Wonders", "Hakuna Matata"
         ]
       },
       {
@@ -1072,7 +1145,14 @@
           "Luca", "Turning Red", "Soul", "Onward", "Big Hero 6",
           "Woody", "Buzz Lightyear", "Olaf", "Maui", "Joy",
           "Sadness", "Mike Wazowski", "Sulley", "Lightning McQueen", "Baymax",
-          "Bruno", "Dory", "Pascal", "Remy", "Edna Mode"
+          "Bruno", "Dory", "Pascal", "Remy", "Edna Mode",
+          "Toy Story 2", "Toy Story 3", "Toy Story 4", "Rex", "Hamm",
+          "Slinky Dog", "Jessie", "Bo Peep", "Forky", "Carl Fredricksen",
+          "Russell", "Dug the Dog", "Kevin the Bird", "Miguel", "Hector",
+          "Pepita", "Elsa", "Anna", "Kristoff", "Sven",
+          "Rapunzel", "Flynn Rider", "Maximus", "Mirabel", "Isabela",
+          "Luisa", "Abuela Alma", "EVE", "Anton Ego", "Jack-Jack",
+          "Frozone", "Mater", "Nick Wilde", "Judy Hopps", "Mei Lee"
         ]
       },
       {
@@ -1087,7 +1167,13 @@
           "Mother Gothel", "Captain Hook", "Cruella de Vil", "Hades", "Dr. Facilier",
           "Evil Queen", "Lady Tremaine", "Yzma", "Shan Yu", "Prince John",
           "Poor Unfortunate Souls", "Be Prepared", "Friend Like Me", "Poor Little Lambs", "Shiny",
-          "Surface Pressure", "I See the Light", "Go the Distance", "Part of Your World", "Zero to Hero"
+          "Surface Pressure", "I See the Light", "Go the Distance", "Part of Your World", "Zero to Hero",
+          "Do You Want to Build a Snowman?", "For the First Time in Forever", "Love Is an Open Door", "Into the Unknown", "Show Yourself",
+          "You're Welcome", "Colors of the Wind", "Can You Feel the Love Tonight", "I Wan'na Be like You", "The Bare Necessities",
+          "Bibbidi-Bobbidi-Boo", "When You Wish Upon a Star", "Once Upon a Dream", "Gaston (Song)", "Friends on the Other Side",
+          "Hellfire", "Frollo", "Kaa", "Shere Khan", "Ratigan",
+          "Oogie Boogie", "Jack Skellington", "King Candy", "Syndrome", "Lotso",
+          "Chester", "Randall", "Waternoose", "Dawn Bellwether", "Tamatoa"
         ]
       }
     ];
@@ -1101,10 +1187,15 @@
       sound: "forehead_frenzy_sound_v1"
     };
 
-    const HOLD_MIN_DEG = 40;
-    const HOLD_MAX_DEG = 65;
-    const DOWN_CORRECT_DEG = 70;
-    const UP_PASS_DEG = 35;
+    // Dead / hold zone: -95..-75 deg (arms without triggering)
+    // Correct zone: -75..-30 deg
+    // Pass zone: 0..30 deg
+    const DEAD_MIN_DEG = -95;
+    const DEAD_MAX_DEG = -75;
+    const CORRECT_MIN_DEG = -75;
+    const CORRECT_MAX_DEG = -30;
+    const PASS_MIN_DEG = 0;
+    const PASS_MAX_DEG = 30;
 
     let customDecks = loadJSON(STORAGE_KEYS.customDecks, []);
     let teams = loadJSON(STORAGE_KEYS.teams, [
@@ -1336,6 +1427,9 @@
       isPlaying = false;
       tiltArmed = false;
 
+      // Mix up a fresh round pool immediately when a round/countdown starts
+      wordPool = buildMixedPool(deck.words);
+
       document.getElementById("countdown-deck-label").textContent = `${deck.emoji || ""} ${deck.title}`;
       let count = 3;
       const numEl = document.getElementById("countdown-num");
@@ -1387,12 +1481,15 @@
       passCount = 0;
       timeLeft = roundSeconds;
       roundHistory = [];
-      wordPool = buildMixedPool(activeDeck.words);
+
+      if (!wordPool || wordPool.length === 0) {
+        wordPool = buildMixedPool(activeDeck.words);
+      }
 
       document.getElementById("hud-deck").textContent = `${activeDeck.emoji || ""} ${activeDeck.title}`;
       document.getElementById("hud-score").textContent = `⭐ 0`;
       document.getElementById("hud-timer").textContent = `⏱ ${timeLeft}s`;
-      document.getElementById("hud-tilt").textContent = `📐 0° · HOLD 40–65°`;
+      document.getElementById("hud-tilt").textContent = `📐 0° · HOLD -95°..-75°`;
       document.getElementById("timer-fill").style.width = "100%";
 
       showScreen("game-screen");
@@ -1555,27 +1652,27 @@
 
       const isLandscape = window.innerWidth > window.innerHeight;
       const rawTilt = isLandscape ? event.gamma : event.beta;
-      if (rawTilt === null || rawTilt === undefined) return;
+      if (rawTilt === null || rawTilt === undefined || Number.isNaN(rawTilt)) return;
 
-      const absDeg = Math.abs(rawTilt);
-      const rounded = Math.round(rawTilt);
-      const inHoldBand = absDeg >= HOLD_MIN_DEG && absDeg <= HOLD_MAX_DEG;
+      const deg = Math.round(rawTilt);
+      const inDeadZone = deg >= DEAD_MIN_DEG && deg <= DEAD_MAX_DEG;
 
-      if (inHoldBand && !tiltCooldown) {
+      // Arm once inside the -95..-75 deg dead zone; never fire while inside the dead zone.
+      if (inDeadZone && !tiltCooldown) {
         tiltArmed = true;
       }
 
       const tiltHud = document.getElementById("hud-tilt");
       if (tiltHud) {
-        const stateLabel = tiltCooldown ? "WAIT" : (tiltArmed ? "ARMED" : "HOLD 40–65°");
-        tiltHud.textContent = `📐 ${rounded}° · ${stateLabel}`;
+        const stateLabel = tiltCooldown ? "WAIT" : (tiltArmed ? "ARMED" : "HOLD -95..-75°");
+        tiltHud.textContent = `📐 ${deg}° · ${stateLabel}`;
       }
 
-      if (!tiltArmed || tiltCooldown || inHoldBand) return;
+      if (!tiltArmed || tiltCooldown || inDeadZone) return;
 
-      if (absDeg >= DOWN_CORRECT_DEG) {
+      if (deg >= CORRECT_MIN_DEG && deg <= CORRECT_MAX_DEG) {
         handleCorrect();
-      } else if (absDeg <= UP_PASS_DEG) {
+      } else if (deg >= PASS_MIN_DEG && deg <= PASS_MAX_DEG) {
         handlePass();
       }
     });
